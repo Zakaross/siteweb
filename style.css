@@ -1,0 +1,325 @@
+/* ==========================================================================
+   1. VARIABLES ET RESET
+   ========================================================================== */
+:root {
+    --primary-color: #ff4757; /* Rose vif pour l'accentuation */
+    --dark-color: #d63384;    /* Rose foncé pour les titres et boutons */
+    --text-color: #ad1457;    /* Rose bordeaux pour le texte */
+    --bg-color: #ffffff;      /* Fond Blanc Pur obligatoire */
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. HEADER ET NAVIGATION (OBLIGATOIRE)
+   ========================================================================== */
+header {
+    display: flex; /* Flexbox obligatoire */
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(214, 51, 132, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    height: 72px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+nav ul li a:hover, 
+nav ul li a.active {
+    color: var(--primary-color); /* Hover obligatoire */
+}
+
+/* ==========================================================================
+   3. MISE EN PAGE GÉNÉRALE (CONTENEURS)
+   ========================================================================== */
+.container {
+    padding: 60px 10%;
+    min-height: 80vh;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+/* ==========================================================================
+   4. PAGE ACCUEIL (HERO SECTION)
+   ========================================================================== */
+.hero {
+    display: flex; /* Flexbox obligatoire */
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    min-height: 85vh;
+}
+
+.content {
+    flex: 1;
+    padding-right: 50px;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--dark-color);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    max-width: 600px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--dark-color);
+    color: #fff;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 5px; /* Border-radius obligatoire */
+    font-weight: bold;
+    margin-top: 20px;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-3px);
+}
+
+.profile-pic {
+    flex: 0 0 350px;
+    width: 350px;
+    height: 450px;
+    border-radius: 15px; /* Rectangle aux bords arrondis */
+    border: 10px solid #f89fb5;
+    object-fit: cover;
+    object-position: top; /* Garde le visage, cache les pieds */
+    box-shadow: 0 10px 20px rgba(214, 51, 132, 0.15);
+}
+
+/* ==========================================================================
+   5. PAGE COMPÉTENCES (BARRES DE PROGRESSION)
+   ========================================================================== */
+.skills-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.skill-card {
+    background: #ffffff;
+    border: 1px solid #f89fb5;
+    padding: 25px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(214, 51, 132, 0.05);
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--dark-color);
+}
+
+.progress-bar {
+    background-color: #f1f2f6;
+    height: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.progress {
+    background-color: var(--primary-color);
+    height: 100%;
+    border-radius: 10px;
+}
+
+.skill-desc {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+/* ==========================================================================
+   6. PAGE PROJETS (CARTES)
+   ========================================================================== */
+.projects-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+.project-card {
+    background: #ffffff;
+    border: 2px solid #fff0f6;
+    border-radius: 15px;
+    padding: 30px;
+    width: 100%;
+    max-width: 350px;
+    box-shadow: 0 4px 15px rgba(214, 51, 132, 0.08);
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-color);
+}
+
+.tag {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   7. PAGE CONTACT (FORMULAIRE)
+   ========================================================================== */
+.contact-wrapper {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+.pro-form {
+    flex: 1;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid #fff0f6;
+    box-shadow: 0 10px 30px rgba(214, 51, 132, 0.1);
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--dark-color);
+}
+
+.input-group input, 
+.input-group textarea {
+    padding: 12px 15px;
+    border: 2px solid #f1f2f6;
+    border-radius: 8px;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--dark-color);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-submit:hover {
+    background-color: var(--primary-color);
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (OBLIGATOIRE)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    nav ul {
+        margin-top: 20px;
+        gap: 15px;
+    }
+
+    .hero, .contact-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 40px 5%;
+    }
+
+    .hero { flex-direction: column-reverse; }
+    .contact-wrapper { flex-direction: column; }
+
+    .content { padding-right: 0; margin-top: 30px; }
+
+    .profile-pic {
+        width: 250px;
+        height: 250px;
+        flex: 0 0 250px;
+    }
+
+    .skills-grid, .projects-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .skill-card, .project-card, .pro-form {
+        max-width: 100%;
+    }
+}
